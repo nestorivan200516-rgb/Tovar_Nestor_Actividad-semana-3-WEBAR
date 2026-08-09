@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BIKEWORLD | Kawasaki Ninja ZX-10R</title>
+
+<script type="module"
+src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+:root{
+  --verde:#69be28;
+  --negro:#111111;
+  --blanco:#ffffff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial, Helvetica, sans-serif;
+  background:var(--negro);
+  color:var(--blanco);
+}
+
+header{
+  text-align:center;
+  padding:30px 20px;
+}
+
+header h1{
+  color:var(--verde);
+  margin-bottom:10px;
+}
+
+header p{
+  max-width:900px;
+  margin:auto;
+}
+
+.container{
+  display:flex;
+  flex-wrap:wrap;
+  gap:30px;
+  padding:20px;
+  justify-content:center;
+  align-items:center;
+}
+
+.viewer{
+  flex:1 1 500px;
+}
+
+model-viewer{
+  width:100%;
+  height:600px;
+  background:#1a1a1a;
+  border-radius:12px;
+}
+
+.informacion{
+  flex:1 1 400px;
+}
+
+.informacion h2{
+  color:var(--verde);
+  margin-bottom:15px;
+}
+
+.descripcion{
+  margin-bottom:20px;
+  line-height:1.6;
+}
+
+.beneficios{
+  margin-left:20px;
+  margin-bottom:20px;
+}
+
+.beneficios li{
+  margin-bottom:10px;
+}
+
+.precio-anterior{
+  text-decoration:line-through;
+  color:#bbbbbb;
+  font-size:1.1rem;
+}
+
+.precio-actual{
+  color:var(--verde);
+  font-size:2rem;
+  font-weight:bold;
+  margin:15px 0;
+}
+
+.cta{
+  display:inline-block;
+  padding:15px 25px;
+  background:var(--verde);
+  color:#000;
+  text-decoration:none;
+  font-weight:bold;
+  border-radius:8px;
+}
+
+.cta:hover{
+  opacity:.9;
+}
+
+.ar-button{
+  background:var(--verde);
+  border:none;
+  padding:12px 20px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.qr-section{
+  text-align:center;
+  padding:40px 20px;
+}
+
+#qrCode{
+  margin-top:20px;
+  display:flex;
+  justify-content:center;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  color:#ccc;
+}
+
+@media(max-width:768px){
+
+  model-viewer{
+    height:450px;
+  }
+
+  .precio-actual{
+    font-size:1.6rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>BIKEWORLD</h1>
+
+  <p>
+    Potencia, precisión y tecnología de competición para quienes no aceptan lo ordinario.
+  </p>
+</header>
+
+<section class="container">
+
+  <div class="viewer">
+
+    <model-viewer
+      src="modelo.glb"
+      alt="Kawasaki Ninja ZX-10R"
+      camera-controls
+      auto-rotate
+      ar
+      ar-modes="webxr scene-viewer quick-look">
+
+      <button class="ar-button" slot="ar-button" type="button">
+        Ver en mi espacio
+      </button>
+
+    </model-viewer>
+
+  </div>
+
+  <div class="informacion">
+
+    <h2>Kawasaki Ninja ZX-10R</h2>
+
+    <p class="descripcion">
+      Descubre la emoción de conducir una superbike diseñada para ofrecer
+      rendimiento extremo, diseño agresivo y tecnología de última generación.
+      La Kawasaki Ninja ZX-10R es la elección ideal para quienes buscan destacar
+      en cada trayecto. Visualízala en 3D, colócala en tu entorno mediante
+      Realidad Aumentada y vive la experiencia antes de comprarla.
+    </p>
+
+    <ul class="beneficios">
+      <li>Motor de alto rendimiento inspirado en competición.</li>
+      <li>Diseño aerodinámico y agresivo.</li>
+      <li>Tecnología avanzada para máximo control.</li>
+      <li>Ideal para jóvenes profesionales y apasionados por la velocidad.</li>
+    </ul>
+
+    <p class="precio-anterior">
+      Antes: $150.000.000 COP
+    </p>
+
+    <p class="precio-actual">
+      Hoy: $115.000.000 COP
+    </p>
+
+    <a
+      class="cta"
+      href="https://dismerca.com/referencias/kawasaki-ninja-zx-10r/?source=website&medium=organic&campaign=moto_kawasaki_ninja_zx-10r_%7C_dismerca"
+      target="_blank"
+      rel="noopener noreferrer">
+
+      Comprar ahora
+
+    </a>
+
+  </div>
+
+</section>
+
+<section class="qr-section">
+
+  <h2>Explora la moto desde tu celular</h2>
+
+  <p>
+    Escanea el código QR para abrir la experiencia WebAR y visualizar la Kawasaki Ninja ZX-10R en realidad aumentada.
+  </p>
+
+  <div id="qrCode"></div>
+
+</section>
+
+<footer>
+  BIKEWORLD © 2026
+</footer>
+
+<script>
+new QRCode(document.getElementById("qrCode"), {
+  text: window.location.href,
+  width: 220,
+  height: 220
+});
+</script>
+
+</body>
+</html>
